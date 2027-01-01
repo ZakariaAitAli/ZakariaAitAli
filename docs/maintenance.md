@@ -8,7 +8,7 @@ GitHub shows only `README.md` on the profile page. This note is for whoever chan
 | :-- | :-- |
 | `assets/profile-{dark,light}.svg` | Bento card for wide screens, generated |
 | `assets/profile-compact-{dark,light}.svg` | Bento card for screens up to 600 px wide, generated |
-| `assets/link-*-{dark,light}.svg` | LinkedIn, email and Credly links, generated |
+| `assets/link-*-{dark,light}.svg` | LinkedIn and email links, generated |
 | `scripts/render_profile.py` | Generates every file in `assets/` |
 | `.github/workflows/contribution-graph.yml` | Redraws the contribution images daily |
 

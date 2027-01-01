@@ -36,8 +36,8 @@ jobs:
         with:
           github_user_name: ${{ github.repository_owner }}
           outputs: |
-            dist/contribution-dark.svg?color_snake=#5ee6a8&color_dots=#1a1e27,#4a3a1c,#8a6420,#d1922e,#ffb547
-            dist/contribution-light.svg?color_snake=#0e9460&color_dots=#ebedf0,#fde3b0,#f7c063,#ee9a21,#c97706
+            dist/contribution-dark.svg?color_snake=#5ee6a8&color_dots=#1a1e27,#12325c,#1b4f8f,#2f7bd6,#5aa9ff
+            dist/contribution-light.svg?color_snake=#0e9460&color_dots=#ebedf0,#cfe3ff,#8dbbff,#4a8ff0,#1f6feb
 
       - name: Check output and honour reduced motion
         # snk animates with CSS in a single <style> element. Prepending this rule

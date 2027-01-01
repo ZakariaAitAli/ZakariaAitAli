@@ -64,13 +64,13 @@ FOCUS = ("Cloud", "Delivery", "Reliability")
 STACK = [("AWS", "AWS-{t}"), ("Kubernetes", "Kubernetes"), ("Terraform", "Terraform-{t}"), ("Docker", "Docker"),
          ("GitHub Actions", "GithubActions-{t}"), ("Prometheus", "Prometheus"), ("Grafana", "Grafana-{t}"),
          ("Go", "GoLang"), ("Python", "Python-{t}"), ("Linux", "Linux-{t}")]
-LINKS = {"linkedin": "LinkedIn", "email": "Email", "credly": "Verify on Credly"}
+LINKS = {"linkedin": "LinkedIn", "email": "Email"}
 
 THEMES = {
     "dark": dict(t="Dark", card="#14171E", edge="#242935", tile="#1B1F28", ink="#F1F2F4", muted="#A3A9B6",
-                 soft="#858C9B", dots="#2A303C", accent="#FFB547", mint="#5EE6A8", ring=("#FFB547", "#FF6F61", "#5EE6A8")),
+                 soft="#858C9B", dots="#2A303C", accent="#5AA9FF", mint="#5EE6A8", ring=("#9CCBFF", "#4C8DFF", "#2F6BFF")),
     "light": dict(t="Light", card="#F6F8FA", edge="#E1E5EB", tile="#FFFFFF", ink="#14171E", muted="#4D5565",
-                  soft="#646C7C", dots="#D3D8E0", accent="#D97F06", mint="#0B7F52", ring=("#F29A1F", "#EC5B4C", "#18B87A")),
+                  soft="#646C7C", dots="#D3D8E0", accent="#1F6FEB", mint="#0B7F52", ring=("#5AA2FF", "#1F6FEB", "#0A4CC2")),
 }
 
 ENTER = "cubic-bezier(.16,1,.3,1)"
