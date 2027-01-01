@@ -1,118 +1,65 @@
-<div align="center">
-
-# Hi, I'm **Zakaria Ait Ali**
-
-## DevOps Engineer · Cloud Engineer
-
-I build cloud infrastructure, automate delivery workflows, and help teams ship software more reliably.
-
----
-
-</div>
-
-## About Me
-
-I'm a **DevOps / Cloud Engineer** focused on building reliable, scalable, and developer-friendly infrastructure.
-
-My work revolves around **AWS, Kubernetes, Terraform, CI/CD, GitOps, observability, and cloud cost optimization**. 
-I enjoy working at the intersection of infrastructure, automation, and software delivery — turning complex deployment workflows into systems that are easier to operate, monitor, and improve.
-
-I’m especially interested in **platform engineering** and **internal developer platforms**, where infrastructure becomes a product that helps developers move faster without sacrificing reliability, security, or cost control.
-
-Currently, I’m working on cloud infrastructure, deployment automation, CI/CD modernization, and local development environment standardization.
-
----
-
-## What I'm Focused On
-
-- Building and improving **cloud infrastructure on AWS**
-- Designing better **CI/CD and GitOps workflows**
-- Working with **Kubernetes, ECS, Terraform, and Argo CD**
-- Improving **developer experience through platform engineering**
-- Strengthening **observability, reliability, and cost visibility**
-- Creating reproducible local and cloud environments
-
----
-
-## Currently Learning
-
-- Kubernetes internals and cluster operations
-- Advanced Terraform design patterns
-- Platform engineering and Internal Developer Platforms
-- Cloud cost optimization and FinOps practices
-- Production-grade infrastructure design
-- CI/CD optimization and self-hosted runners
-
----
-
-## Core Skills
-
-### Cloud & Infrastructure
-
-AWS · OCI · Terraform · Kubernetes · ECS · EKS · Docker · Helm · Ansible
-
-### CI/CD & GitOps
-
-GitHub Actions · Argo CD · Drone CI · GitOps workflows · Deployment automation
-
-### Observability & Operations
-
-Prometheus · Grafana · CloudWatch · Elastic Stack · Logging · Monitoring · Alerting
-
-### Programming & Scripting
-
-Bash · Python · Go · Java · TypeScript
-
-### Areas of Interest
-
-Platform Engineering · DevOps Automation · Cloud Cost Optimization · Developer Experience · Startup Infrastructure
-
----
-
-## Education & Certifications
-
-**Engineering Degree in Computer Science — SIAD**  
-**ENSA Tétouan** — Information Systems & Decision Support
-
-### Professional Certifications
-
-- [AWS Certified Cloud Practitioner](https://www.credly.com/badges/260ea192-22a9-4d76-9ba4-87c7e255b535/public_url)
-- [OCI 2024 Certified Architect Professional](https://catalog-education.oracle.com/ords/certview/sharebadge?id=89AF461852C1F853ACB1B04D2F5C154CE89CFB62144CBB20DC69008B273716E1)
-- [OCI 2024 Certified DevOps Professional](https://catalog-education.oracle.com/ords/certview/sharebadge?id=8E20BACE8AFBD4349F1B3732598E89DA11428E2FFE34534F46F764DB95E0AFDC)
-- [OCI 2024 Certified Foundations Associate](https://catalog-education.oracle.com/ords/certview/sharebadge?id=8E20BACE8AFBD4349F1B3732598E89DACDBF5EE9C8535A2021BF4C80638D5110)
-- [Oracle Certified Professional: Java SE 21 Developer](https://catalog-education.oracle.com/ords/certview/sharebadge?id=AEAEF77EC4765F06C405B3D3CC4019DB99A22CBF8E192D23325F5D3CD16BCE26)
-
----
-
-<div align="center">
-
-## GitHub Stats & Activity
-
 <a href="https://github.com/ZakariaAitAli">
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats-mocha-chi-77.vercel.app/api?username=ZakariaAitAli&theme=dark&count_private=true&v=2" />
-  <img height="160em" src="https://github-readme-stats-mocha-chi-77.vercel.app/api?username=ZakariaAitAli&theme=default&count_private=true&v=2" alt="Zakaria's GitHub stats" />
-</picture>
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats-mocha-chi-77.vercel.app/api/top-langs/?username=ZakariaAitAli&layout=compact&theme=dark" />
-  <img height="160em" src="https://github-readme-stats-mocha-chi-77.vercel.app/api/top-langs/?username=ZakariaAitAli&layout=compact&theme=default" alt="Top languages" />
-</picture>
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-streak-stats-chi-peach.vercel.app?user=ZakariaAitAli&date_format=j%20M%5B%20Y%5D&theme=dark" />
-  <img height="160em" src="https://github-readme-streak-stats-chi-peach.vercel.app?user=ZakariaAitAli&date_format=j%20M%5B%20Y%5D&theme=default" alt="GitHub streak" />
-</picture>
+  <picture>
+    <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/header-compact-dark.svg">
+    <source media="(max-width: 600px)" srcset="assets/header-compact-light.svg">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.svg">
+    <img src="assets/header-light.svg" width="100%" alt="Zakaria Ait Ali, DevOps and Cloud Engineer. A delivery pipeline from plan to observe, beside network, cluster and service layers.">
+  </picture>
 </a>
 
----
+I build and run cloud infrastructure on AWS: containers on ECS Fargate and Kubernetes on EKS, provisioned with Terraform and delivered through GitHub Actions. I work closely with backend developers, from the first environment to the database, queue and deployment problems that follow.
 
-## Let's Connect
+On my own time I build small systems and break them on purpose, then keep the evidence: what failed, what I measured and what I changed.
 
-[![LinkedIn badge](https://img.shields.io/badge/LinkedIn-Zakaria%20Ait%20Ali-blue?style=flat-square&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/zakariaaitali/)
-[![GitHub badge](https://img.shields.io/badge/GitHub-ZakariaAitAli-black?style=flat-square&logo=github&logoColor=white)](https://github.com/ZakariaAitAli)
-[![Email badge](https://img.shields.io/badge/Email-zakaria--aitali%40outlook.com-gray?style=flat-square&logo=gmail&logoColor=white)](mailto:zakaria-aitali@outlook.com)
+[LinkedIn](https://www.linkedin.com/in/zakariaaitali/) · [Email](mailto:zakaria-aitali@outlook.com) · Morocco
 
----
+## Featured work
 
-> _“Build infrastructure that helps developers move faster with confidence.”_
+### [Zero-to-Prod](https://github.com/ZakariaAitAli/zero-to-prod)
 
-</div>
+**Active** · single-host lab, not deployed to production · Go, PostgreSQL, RabbitMQ, React, Docker Compose
+
+A Go API and worker over PostgreSQL and RabbitMQ, used to study what happens at the boundaries where production systems fail.
+
+- A processing job and its outbox row are committed in one transaction before the broker is contacted, so accepted work survives a crash.
+- Delivery is at least once and database effects are idempotent. A random delivery identity stops stale messages from acting on reused IDs after a restore.
+- Separate, opt-in labs for identity and TLS, observability, capacity, failover and restore, release and rollback, and incident response.
+
+### [ShipTrace](https://github.com/ZakariaAitAli/shiptrace)
+
+**Early development** · only a health-checked service skeleton is merged · Python, FastAPI, PostgreSQL
+
+A deployment-tracking service: pipelines report deployments, and people see what runs in each environment, the last good version, deployment frequency and change failure rate.
+
+- Deployment events are append-only and status is derived from them, so history cannot be quietly rewritten.
+- The specification, architecture, decision records, threat model and an ASVS assessment were written before the code.
+
+## What I work with
+
+| Area | Tools |
+| :-- | :-- |
+| Cloud | AWS: ECS Fargate, EKS, ECR, VPC, ALB, IAM, S3, SQS, Lambda, CloudFront |
+| Infrastructure as code | Terraform, CloudFormation with AWS Copilot |
+| Containers and delivery | Docker, Kubernetes, Helm, Karpenter, GitHub Actions with OIDC, Argo CD |
+| Supply chain | SHA-pinned actions, Trivy, Syft SBOMs, Checkov |
+| Observability | CloudWatch, Prometheus, Grafana, Elasticsearch and Kibana |
+| Networking | VPC design and peering, NAT, DNS, TLS, load balancing, Cloudflare |
+| Languages | Go, Python, Bash |
+
+## Contribution activity
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ZakariaAitAli/ZakariaAitAli/output/contribution-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/ZakariaAitAli/ZakariaAitAli/output/contribution-light.svg">
+  <img src="https://raw.githubusercontent.com/ZakariaAitAli/ZakariaAitAli/output/contribution-light.svg" width="100%" alt="My GitHub contribution grid for the past year, with an animated snake travelling across the active days.">
+</picture>
+
+<sub>Redrawn every day from my public contribution calendar with <a href="https://github.com/Platane/snk">Platane/snk</a>.</sub>
+
+## Education and certification
+
+**State Engineer's Degree in Computer Engineering, Information Systems** · ENSA Tétouan · 2019 to 2024
+
+**AWS Certified Cloud Practitioner** · issued October 2024, valid until October 2027 · [verify on Credly](https://www.credly.com/badges/260ea192-22a9-4d76-9ba4-87c7e255b535/public_url)
+
+Languages: Arabic (native), French (professional, DELF B2), English (professional)
