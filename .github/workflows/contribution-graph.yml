@@ -4,10 +4,15 @@ name: Contribution graph
 # orphan `output` branch (force-pushed, one commit), so `main` stays free of
 # daily bot commits. The third-party generator runs with a read-only token;
 # only the publish job, which runs GitHub-owned actions and plain git, can write.
+# Before the first merge, `output` is seeded by hand (docs/maintenance.md), so
+# the README never points at missing images.
 
 on:
   schedule:
     - cron: "23 4 * * *"
+  push:
+    branches: [main]
+    paths: [.github/workflows/contribution-graph.yml]
   workflow_dispatch:
 
 permissions: {}
@@ -31,15 +36,21 @@ jobs:
         with:
           github_user_name: ${{ github.repository_owner }}
           outputs: |
-            dist/contribution-dark.svg?color_snake=#f5b94a&color_dots=#161b22,#0f4f4a,#157d72,#22ae9f,#2dd4bf
-            dist/contribution-light.svg?color_snake=#b4540a&color_dots=#ebedf0,#b3e6dd,#6ccbbb,#22a192,#0e7c70
+            dist/contribution-dark.svg?color_snake=#5ee6a8&color_dots=#1a1e27,#4a3a1c,#8a6420,#d1922e,#ffb547
+            dist/contribution-light.svg?color_snake=#0e9460&color_dots=#ebedf0,#fde3b0,#f7c063,#ee9a21,#c97706
 
-      - name: Check output
+      - name: Check output and honour reduced motion
+        # snk animates with CSS in a single <style> element. Prepending this rule
+        # freezes the grid, fully drawn, for viewers who prefer reduced motion.
         run: |
           set -euo pipefail
+          rule='@media (prefers-reduced-motion:reduce){*{animation:none!important}}'
           for f in dist/contribution-dark.svg dist/contribution-light.svg; do
             test -s "$f"
             head -c 200 "$f" | grep -q '<svg'
+            test "$(grep -o '<style>' "$f" | wc -l)" -eq 1
+            sed -i "s#<style>#<style>${rule}#" "$f"
+            grep -qF "$rule" "$f"
           done
 
       - name: Keep images for the publish job
