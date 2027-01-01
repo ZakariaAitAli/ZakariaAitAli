@@ -11,6 +11,8 @@ GitHub shows only `README.md` on the profile page. This note is for whoever chan
 | `assets/link-*-{dark,light}.svg` | LinkedIn and email links, generated |
 | `scripts/render_profile.py` | Generates every file in `assets/` |
 | `.github/workflows/contribution-graph.yml` | Redraws the contribution images daily |
+| `.github/workflows/validate.yml` | On pull requests: lints workflows, checks `assets/` match the script |
+| `.github/workflows/codeql.yml` | CodeQL scanning of the script and the workflows |
 
 ## Bento card and links
 
