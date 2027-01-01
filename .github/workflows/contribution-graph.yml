@@ -1,0 +1,100 @@
+name: Contribution graph
+
+# Redraws the contribution images shown in README.md and publishes them to the
+# orphan `output` branch (force-pushed, one commit), so `main` stays free of
+# daily bot commits. The third-party generator runs with a read-only token;
+# only the publish job, which runs GitHub-owned actions and plain git, can write.
+# Before the first merge, `output` is seeded by hand (docs/maintenance.md), so
+# the README never points at missing images.
+
+on:
+  schedule:
+    - cron: "23 4 * * *"
+  push:
+    branches: [main]
+    paths: [.github/workflows/contribution-graph.yml]
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: contribution-graph
+  cancel-in-progress: false
+
+jobs:
+  generate:
+    name: Generate images
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - name: Draw contribution grid
+        # Platane/snk v3.5.0, reviewed 2026-01-01: reads the contribution calendar
+        # from the GitHub GraphQL API and writes only the listed files.
+        uses: Platane/snk/svg-only@d8f6715049803e982ee5ff501b6b9b7d5deeb09b # v3.5.0
+        with:
+          github_user_name: ${{ github.repository_owner }}
+          outputs: |
+            dist/contribution-dark.svg?color_snake=#5ee6a8&color_dots=#1a1e27,#12325c,#1b4f8f,#2f7bd6,#5aa9ff
+            dist/contribution-light.svg?color_snake=#0e9460&color_dots=#ebedf0,#cfe3ff,#8dbbff,#4a8ff0,#1f6feb
+
+      - name: Check output and honour reduced motion
+        # snk animates with CSS in a single <style> element. Prepending this rule
+        # freezes the grid, fully drawn, for viewers who prefer reduced motion.
+        run: |
+          set -euo pipefail
+          rule='@media (prefers-reduced-motion:reduce){*{animation:none!important}}'
+          for f in dist/contribution-dark.svg dist/contribution-light.svg; do
+            test -s "$f"
+            head -c 200 "$f" | grep -q '<svg'
+            test "$(grep -o '<style>' "$f" | wc -l)" -eq 1
+            sed -i "s#<style>#<style>${rule}#" "$f"
+            grep -qF "$rule" "$f"
+          done
+
+      - name: Keep images for the publish job
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: contribution-images
+          path: dist/*.svg
+          if-no-files-found: error
+          retention-days: 1
+
+  publish:
+    name: Publish to output branch
+    needs: generate
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write # force-push the generated images to the `output` branch
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+
+      - name: Fetch images
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: contribution-images
+          path: ${{ runner.temp }}/images
+
+      - name: Commit and push
+        env:
+          IMAGES: ${{ runner.temp }}/images
+          # Only this step sees the token; it is not written to .git/config.
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          git switch --orphan output
+          cp "$IMAGES"/contribution-dark.svg "$IMAGES"/contribution-light.svg .
+          git add contribution-dark.svg contribution-light.svg
+          git -c user.name="github-actions[bot]" \
+              -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+              commit --quiet -m "chore: redraw contribution graph"
+          auth="$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
+          echo "::add-mask::$auth"
+          git -c http.https://github.com/.extraheader="AUTHORIZATION: basic $auth" \
+              push --force origin output

@@ -1,0 +1,44 @@
+name: Validate
+
+# Lints the workflows and checks that the committed assets are exactly what
+# scripts/render_profile.py produces from its pinned inputs.
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions: {}
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    name: Validate
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Lint workflows
+        run: |
+          set -euo pipefail
+          pipx run --spec actionlint-py==1.7.12.24 actionlint
+          pipx run zizmor==1.34.0 --offline .github/workflows
+
+      - name: Check assets are reproducible
+        run: |
+          set -euo pipefail
+          # Install exactly the versions pinned in the script's own header.
+          read -ra deps < <(python3 -c 'import json, re; s = open("scripts/render_profile.py").read(); print(" ".join(json.loads(re.search(r"^# dependencies = (\[.*\])$", s, re.M).group(1))))')
+          python3 -m venv "$RUNNER_TEMP/render"
+          "$RUNNER_TEMP/render/bin/pip" install --quiet --disable-pip-version-check "${deps[@]}"
+          "$RUNNER_TEMP/render/bin/python" scripts/render_profile.py
+          git diff --exit-code -- assets
+          test -z "$(git status --porcelain -- assets)"
